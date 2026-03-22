@@ -1,0 +1,15 @@
+{
+  "name": "cap01-fundamentos",
+  "version": "1.0.0",
+  "description": "Capítulo 1 - Primera llamada a la API de OpenAI",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "chat": "node conversacion.js",
+    "asistente": "node code-assistant.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "openai": "^4.0.0"
+  }
+}

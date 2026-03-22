@@ -1,0 +1,14 @@
+{
+  "name": "cap09-bases-vectoriales",
+  "version": "1.0.0",
+  "scripts": {
+    "indexar-hnsw":    "VECTOR_STORE_BACKEND=hnsw node indexar.js",
+    "indexar-pinecone": "VECTOR_STORE_BACKEND=pinecone node indexar.js",
+    "server": "node server-vectorial.js"
+  },
+  "dependencies": {
+    "@pinecone-database/pinecone": "^2.0.0",
+    "dotenv": "^16.0.0", "express": "^4.18.0",
+    "hnswlib-node": "^3.0.0", "openai": "^4.0.0", "uuid": "^9.0.0"
+  }
+}

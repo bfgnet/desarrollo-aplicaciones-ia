@@ -1,0 +1,38 @@
+name: Validar estructura del repositorio
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar que existen los 13 capítulos
+        run: |
+          for i in 01 02 03 04 05 06 07 08 09 10 11 12 13; do
+            if [ ! -d "cap$i" ]; then
+              echo "❌ Falta el directorio cap$i"
+              exit 1
+            fi
+            echo "✅ cap$i existe"
+          done
+
+      - name: Verificar que no hay archivos .env (solo .env.ejemplo)
+        run: |
+          if find . -name ".env" -not -name ".env.ejemplo" -not -path "./.git/*" | grep -q .; then
+            echo "❌ Se encontraron archivos .env. ¡No subir credenciales!"
+            find . -name ".env" -not -name ".env.ejemplo" -not -path "./.git/*"
+            exit 1
+          fi
+          echo "✅ No se encontraron archivos .env con credenciales"
+
+      - name: Verificar que los package.json son válidos
+        run: |
+          for pkg in $(find . -name "package.json" -not -path "*/node_modules/*" -not -path "./.git/*"); do
+            node -e "JSON.parse(require('fs').readFileSync('$pkg', 'utf8'))" && echo "✅ $pkg válido" || (echo "❌ $pkg inválido"; exit 1)
+          done

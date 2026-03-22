@@ -1,0 +1,43 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (NUNCA subir al repo)
+.env
+.env.local
+.env.production
+
+# Bases de datos y datos generados
+*.db
+*.sqlite
+data/uploads/
+data/indices/
+memoria-agentes/
+
+# Índices RAG generados
+indice-rag.json
+indice-avanzado.json
+indice-hnsw/
+cache-*.json
+historial-sesiones.json
+evaluacion-rag*.json
+
+# Logs
+*.log
+logs/
+
+# Build del frontend
+dist/
+build/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.idea/
+*.swp
+
+# Archivos temporales
+tmp/
+temp/

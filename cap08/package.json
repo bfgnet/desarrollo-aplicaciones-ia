@@ -1,0 +1,11 @@
+{
+  "name": "cap08-embeddings",
+  "version": "1.0.0",
+  "scripts": {
+    "similitudes": "node experimento-similitudes.js",
+    "duplicados":  "node detector-duplicados.js",
+    "clasificar":  "node clasificador-zero-shot.js",
+    "recomendar":  "node recomendador.js"
+  },
+  "dependencies": { "dotenv": "^16.0.0", "openai": "^4.0.0" }
+}
